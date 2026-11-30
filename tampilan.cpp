@@ -50,6 +50,8 @@ void animasiKocok(int menang, int kalah, int seri) {
         napms(250);
     }
 }
+
+
 void tampilkanHasil(int pemain, int komputer, int hasil,
                     int menang, int kalah, int seri) {
     clear();
@@ -74,4 +76,24 @@ void tampilkanHasil(int pemain, int komputer, int hasil,
     mvprintw(14, 8, "Tekan tombol untuk lanjut...");
     refresh();
     getch();
+}
+
+
+int main() {
+    initscr();
+    cbreak();
+    noecho();
+    curs_set(0);
+    start_color();
+
+    init_pair(1, COLOR_GREEN, COLOR_BLACK);
+    init_pair(2, COLOR_RED, COLOR_BLACK);
+    init_pair(3, COLOR_YELLOW, COLOR_BLACK);
+    init_pair(4, COLOR_CYAN, COLOR_BLACK);
+
+    animasiKocok(0, 0, 0);
+    tampilkanHasil(0, 1, 1, 1, 0, 0);
+
+    endwin();
+    return 0;
 }
