@@ -4,7 +4,6 @@
 #include <ctime>
 using namespace std;
 
-// ================= VARIABEL =================
 
 string NAMA[3] = {"Gunting", "Batu", "Kertas"};
 
@@ -14,7 +13,6 @@ string GAMBAR[3][4] = {
     {" _____ ", "|=====|", "|=====|", "|_____ |"}
 };
 
-// ================= 1. TAMPILAN =================
 
 void gambarTangan(int jenis, int y, int x) {
     for (int i = 0; i < 4; i++) {
@@ -57,7 +55,6 @@ void tampilkanHasil(int pemain, int komputer, int hasil,
     getch();
 }
 
-// ================= 2. LOGIKA =================
 
 int acakKomputer() {
     return rand() % 3;
@@ -100,7 +97,6 @@ void animasiKocok(int menang, int kalah, int seri) {
     }
 }
 
-// ================= 3. SKOR =================
 
 void tambahSkor(int hasil, int &menang, int &kalah, int &seri) {
     if (hasil == 1)
@@ -110,8 +106,6 @@ void tambahSkor(int hasil, int &menang, int &kalah, int &seri) {
     else
         seri++;
 }
-
-// ================= PROGRAM UTAMA =================
 
 int main() {
     srand(time(0));
