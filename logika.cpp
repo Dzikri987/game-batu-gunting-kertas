@@ -17,3 +17,30 @@ int tentukanPemenang(int pemain, int komputer) {
 
     return 2;
 }
+
+int main() {
+    srand(time(0));
+
+    int pemain;
+    cout << "Pilih angka (0=Gunting, 1=Batu, 2=Kertas): ";
+    cin >> pemain;
+
+    if (pemain < 0 || pemain > 2) {
+        cout << "Pilihan tidak valid!";
+        return 0;
+    }
+
+    int komputer = acakKomputer();
+    int hasil = tentukanPemenang(pemain, komputer);
+
+    cout << "Pilihan komputer: " << komputer << endl;
+
+    if (hasil == 0)
+        cout << "SERI!";
+    else if (hasil == 1)
+        cout << "KAMU MENANG!";
+    else
+        cout << "KOMPUTER MENANG!";
+
+    return 0;
+}
