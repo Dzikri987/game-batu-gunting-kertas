@@ -20,3 +20,13 @@ void tampilkanSkor() {
     cout << "Kalah  : " << kalah << endl;
     cout << "Seri   : " << seri << endl;
 }
+
+int main() {
+    tambahSkor(1);
+    tambahSkor(2);
+    tambahSkor(0);
+
+    tampilkanSkor();
+
+    return 0;
+}
