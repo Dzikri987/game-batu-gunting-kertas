@@ -24,3 +24,29 @@ void gambarJudul(int menang, int kalah, int seri) {
     mvprintw(2, 5, "Menang: %d  Kalah: %d  Seri: %d",
              menang, kalah, seri);
 }
+
+void animasiKocok(int menang, int kalah, int seri) {
+    string kata[3] = {"Gunting...", "Batu...", "Kertas!"};
+
+    for (int i = 0; i < 6; i++) {
+        clear();
+        gambarJudul(menang, kalah, seri);
+
+        int y = 6 + (i % 2) * 2;
+
+        attron(COLOR_PAIR(3));
+        gambarTangan(1, y, 8);
+        gambarTangan(1, y, 30);
+        attroff(COLOR_PAIR(3));
+
+        mvprintw(5, 8, "KAMU");
+        mvprintw(5, 30, "KOMPUTER");
+
+        attron(A_BOLD);
+        mvprintw(12, 8, "%s", kata[i / 2].c_str());
+        attroff(A_BOLD);
+
+        refresh();
+        napms(250);
+    }
+}
