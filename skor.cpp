@@ -13,3 +13,10 @@ void tambahSkor(int hasil) {
     else
         seri++;
 }
+
+void tampilkanSkor() {
+    cout << "\n=== SKOR PERMAINAN ===" << endl;
+    cout << "Menang : " << menang << endl;
+    cout << "Kalah  : " << kalah << endl;
+    cout << "Seri   : " << seri << endl;
+}
