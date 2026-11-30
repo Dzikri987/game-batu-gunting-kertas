@@ -50,3 +50,28 @@ void animasiKocok(int menang, int kalah, int seri) {
         napms(250);
     }
 }
+void tampilkanHasil(int pemain, int komputer, int hasil,
+                    int menang, int kalah, int seri) {
+    clear();
+    gambarJudul(menang, kalah, seri);
+
+    mvprintw(5, 8, "KAMU");
+    mvprintw(5, 30, "KOMPUTER");
+
+    gambarTangan(pemain, 6, 8);
+    gambarTangan(komputer, 6, 30);
+
+    mvprintw(10, 8, "%s", NAMA[pemain].c_str());
+    mvprintw(10, 30, "%s", NAMA[komputer].c_str());
+
+    if (hasil == 0)
+        mvprintw(12, 8, "SERI!");
+    else if (hasil == 1)
+        mvprintw(12, 8, "KAMU MENANG!");
+    else
+        mvprintw(12, 8, "KOMPUTER MENANG!");
+
+    mvprintw(14, 8, "Tekan tombol untuk lanjut...");
+    refresh();
+    getch();
+}
